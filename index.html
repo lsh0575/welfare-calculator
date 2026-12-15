@@ -158,7 +158,7 @@
   .label{display:flex;align-items:baseline;justify-content:space-between;font-size:13.5px;font-weight:700;margin:0 0 8px}
   .label small{font-weight:500;color:var(--sub2);font-size:12px}
 
-  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .seg button{
     appearance:none;border:1px solid var(--line);background:#fff;color:var(--sub);
     font:inherit;font-size:14px;font-weight:700;padding:11px 0;border-radius:12px;cursor:pointer;
@@ -266,7 +266,7 @@
   .legend i{width:8px;height:8px;border-radius:2px;display:block}
 
   /* 배지 그리드 */
-  .badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 4px}
+  .badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 4px}
   .bcard{border:1px solid var(--line);border-radius:14px;padding:12px 13px}
   .bcard .bname{font-size:13px;font-weight:700;color:var(--sub);display:block}
   .bcard .bstat{font-size:15px;font-weight:800;letter-spacing:-0.02em;display:block;margin-top:3px}
@@ -365,19 +365,27 @@
   @media (min-width:560px){
     h1{font-size:30px}
     .card{padding:24px}
-    .badges{grid-template-columns:repeat(4,1fr)}
+    .badges{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-  .hubnav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
-  .hubnav::-webkit-scrollbar{display:none}
-  .hubnav a{flex:none;font-size:13px;font-weight:700;color:#6B7684;background:#fff;border:1px solid #EDEFF2;padding:8px 13px;border-radius:999px;text-decoration:none}
-  .hubnav a[aria-current="page"]{background:#3182F6;border-color:#3182F6;color:#fff}
+  .hubnav{display:flex;flex-direction:column;gap:8px;padding:4px 0 14px}
+  .hubnav-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .hubnav-label{flex:none;font-size:11px;font-weight:800;color:var(--sub2);letter-spacing:.02em;margin-right:2px}
+  .hubnav a{flex:none;font-size:12.5px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:999px}
+  .hubnav a[aria-current="page"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  /* mobile overflow guard */
+  html,body{overflow-x:clip}
+  img,svg,video,canvas{max-width:100%}
+  input,select,textarea,button{min-width:0;max-width:100%}
+  .wrap,.card,.input-row{min-width:0}
+  .input-row input{width:100%}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
-<nav class="hubnav" aria-label="계산기 허브 메뉴"><a href="https://lsh0575.github.io/">홈</a><a href="./" aria-current="page">복지 지원금</a><a href="https://lsh0575.github.io/salary-calculator/">연봉·실수령액</a><a href="https://lsh0575.github.io/cheongyak-calculator/">청약 가점</a><a href="https://lsh0575.github.io/eitc-calculator/">근로·자녀장려금</a><a href="https://lsh0575.github.io/loan-calculator/">대출·DSR</a><a href="https://lsh0575.github.io/severance-calculator/">퇴직금·실업급여</a><a href="https://lsh0575.github.io/acquisition-tax-calculator/">취득세</a><a href="https://lsh0575.github.io/magic-number-calculator/">매직넘버</a><a href="https://lsh0575.github.io/winrate-calculator/">승률·상대전적</a><a href="https://lsh0575.github.io/reaction-test/">반응속도 테스트</a></nav>
+<nav class="hubnav" aria-label="계산기 허브 메뉴"><div class="hubnav-group"><span class="hubnav-label">생활</span><a href="https://lsh0575.github.io/">홈</a><a href="./" aria-current="page">복지 지원금</a><a href="https://lsh0575.github.io/salary-calculator/">연봉·실수령액</a><a href="https://lsh0575.github.io/cheongyak-calculator/">청약 가점</a><a href="https://lsh0575.github.io/eitc-calculator/">근로·자녀장려금</a><a href="https://lsh0575.github.io/loan-calculator/">대출·DSR</a><a href="https://lsh0575.github.io/severance-calculator/">퇴직금·실업급여</a><a href="https://lsh0575.github.io/acquisition-tax-calculator/">취득세</a></div><div class="hubnav-group"><span class="hubnav-label">스포츠·게임</span><a href="https://lsh0575.github.io/magic-number-calculator/">매직넘버</a><a href="https://lsh0575.github.io/winrate-calculator/">승률·상대전적</a><a href="https://lsh0575.github.io/reaction-test/">반응속도 테스트</a></div></nav>
 
   <header class="hero">
     <span class="tagline"><i></i>2027년 기준 · 2027.1.1 시행</span>
