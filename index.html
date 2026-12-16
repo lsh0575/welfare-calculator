@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('hub-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
+
 <meta name="google-site-verification" content="ZPZ3KWXks3yXDfAPWCvp2sGQ7lMnPLoCeyHxGJtfPaM" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027년 복지 지원금 모의 계산기 | 기준 중위소득·생계·의료·주거·교육급여 1분 자가진단</title>
@@ -380,11 +382,48 @@
   input,select,textarea,button{min-width:0;max-width:100%}
   .wrap,.card,.input-row{min-width:0}
   .input-row input{width:100%}
+
+  /* hub-refresh-v1: 라이트+포인트 컬러 & 다크 모드 */
+  :root{--violet:#7C5CFC;--violet-weak:#EFEAFF;--surface:#fff;--surface2:#F7F8FA}
+  body{background:linear-gradient(180deg,#E3EEFE 0,#EFF4FB 240px,var(--bg) 480px);background-attachment:fixed}
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#3182F6,#12B5A5 55%,#7C5CFC);z-index:50}
+  .card{border:1px solid rgba(25,31,40,.05);border-radius:22px;box-shadow:0 2px 10px rgba(31,64,120,.06)}
+  .hubnav-label{border-radius:999px;padding:3px 8px;background:var(--blue-weak);color:var(--blue-dark)}
+  .hubnav-group:nth-child(2) .hubnav-label{background:var(--violet-weak);color:#5B3DF0}
+  .hubnav-group:nth-child(2) a[aria-current="page"]{background:var(--violet);border-color:var(--violet)}
+  .hubnav a{box-shadow:0 1px 3px rgba(31,64,120,.05)}
+  .tagline{box-shadow:0 1px 4px rgba(31,64,120,.07)}
+  .theme-row{display:flex;justify-content:flex-end;padding:2px 0 6px}
+  .theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--sub);font-size:12.5px;font-weight:800;border-radius:999px;padding:7px 12px;cursor:pointer;font-family:inherit;box-shadow:0 1px 3px rgba(31,64,120,.06)}
+  html[data-theme="dark"]{color-scheme:dark;--bg:#0F141B;--text:#EDF2F7;--sub:#A7B3C2;--sub2:#7E8B9B;--line:#26303D;--blue:#4C9AFF;--blue-dark:#8FBEFF;--blue-weak:#16283F;--green:#2FD08C;--green-weak:#0E2E22;--amber:#F5B84C;--amber-weak:#33270E;--red-weak:#3A1717;--violet:#9D84FF;--violet-weak:#241C45;--surface:#1A222E;--surface2:#141C26}
+  html[data-theme="dark"] body{background:linear-gradient(180deg,#12203A 0,#0F1826 260px,var(--bg) 520px);background-attachment:fixed}
+  html[data-theme="dark"] .card,html[data-theme="dark"] .tool,html[data-theme="dark"] .hubnav a,html[data-theme="dark"] .tagline,html[data-theme="dark"] .key,html[data-theme="dark"] .chip,html[data-theme="dark"] .seg button,html[data-theme="dark"] .quick button,html[data-theme="dark"] .hist-digit,html[data-theme="dark"] .mode-tabs button[aria-selected="true"],html[data-theme="dark"] .theme-toggle{background:var(--surface);color:var(--text)}
+  html[data-theme="dark"] .card{border-color:rgba(255,255,255,.06);box-shadow:0 2px 12px rgba(0,0,0,.35)}
+  html[data-theme="dark"] .hubnav a[aria-current="page"]{background:#3182F6;border-color:#3182F6;color:#fff}
+  html[data-theme="dark"] .hubnav-group:nth-child(2) a[aria-current="page"]{background:#6D4DF0;border-color:#6D4DF0}
+  html[data-theme="dark"] .hubnav-label{background:var(--blue-weak);color:var(--blue-dark)}
+  html[data-theme="dark"] .hubnav-group:nth-child(2) .hubnav-label{background:var(--violet-weak);color:var(--violet)}
+  html[data-theme="dark"] .input-row,html[data-theme="dark"] .record,html[data-theme="dark"] .status,html[data-theme="dark"] .btn.ghost,html[data-theme="dark"] .mode-tabs,html[data-theme="dark"] .disclaimer,html[data-theme="dark"] .badge.out,html[data-theme="dark"] .hist-row,html[data-theme="dark"] .st-cond{background:var(--surface2);color:var(--text)}
+  html[data-theme="dark"] .input-row:focus-within{background:var(--surface);border-color:#2E4A73}
+  html[data-theme="dark"] .summary .record{background:var(--blue-weak)}
+  html[data-theme="dark"] .record.best{background:var(--green-weak)}
+  html[data-theme="dark"] .result-box{background:var(--blue-weak)}
+  html[data-theme="dark"] .result-box.win{background:var(--green-weak)}
+  html[data-theme="dark"] .tile{background:#232F3F}
+  html[data-theme="dark"] .tile.miss{background:#3A1717}
+  html[data-theme="dark"] .progress-wrap,html[data-theme="dark"] .gauge-track,html[data-theme="dark"] .bar-track{background:#26303D}
+  html[data-theme="dark"] .ref-table th:first-child,html[data-theme="dark"] .ref-table td:first-child{background:var(--surface)}
+  html[data-theme="dark"] select,html[data-theme="dark"] input{background-color:transparent;color:var(--text)}
+  html[data-theme="dark"] footer{color:var(--sub2)}
+  html[data-theme="dark"] footer a{color:var(--sub)}
+  html[data-theme="dark"] .btn.primary{background:#3182F6;color:#fff}
+  html[data-theme="dark"] noscript{background:#33270E;color:#F5C97B}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
+<div class="theme-row"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙 다크</button></div>
 <nav class="hubnav" aria-label="계산기 허브 메뉴"><div class="hubnav-group"><span class="hubnav-label">생활</span><a href="https://lsh0575.github.io/">홈</a><a href="./" aria-current="page">복지 지원금</a><a href="https://lsh0575.github.io/salary-calculator/">연봉·실수령액</a><a href="https://lsh0575.github.io/cheongyak-calculator/">청약 가점</a><a href="https://lsh0575.github.io/eitc-calculator/">근로·자녀장려금</a><a href="https://lsh0575.github.io/loan-calculator/">대출·DSR</a><a href="https://lsh0575.github.io/severance-calculator/">퇴직금·실업급여</a><a href="https://lsh0575.github.io/acquisition-tax-calculator/">취득세</a></div><div class="hubnav-group"><span class="hubnav-label">스포츠·게임</span><a href="https://lsh0575.github.io/magic-number-calculator/">매직넘버</a><a href="https://lsh0575.github.io/winrate-calculator/">승률·상대전적</a><a href="https://lsh0575.github.io/reaction-test/">반응속도 테스트</a><a href="https://lsh0575.github.io/number-code/">숫자 코드 추리</a><a href="https://lsh0575.github.io/memory-test/">기억력 테스트</a></div></nav>
 
   <header class="hero">
@@ -918,6 +957,20 @@
       init();
     }
   }
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  if(!btn)return;
+  function label(){btn.textContent=document.documentElement.dataset.theme==='dark'?'☀️ 라이트':'🌙 다크';}
+  label();
+  btn.addEventListener('click',function(){
+    var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=next;
+    try{localStorage.setItem('hub-theme',next);}catch(e){}
+    label();
+  });
 })();
 </script>
 </body>
