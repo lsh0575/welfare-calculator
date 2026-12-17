@@ -418,6 +418,32 @@
   html[data-theme="dark"] footer a{color:var(--sub)}
   html[data-theme="dark"] .btn.primary{background:#3182F6;color:#fff}
   html[data-theme="dark"] noscript{background:#33270E;color:#F5C97B}
+  /* 다크모드 대비 보완: 밝은 배경 고정·어두운 글씨 고정 요소 */
+  html[data-theme="dark"] .verdict{background:var(--surface2);color:var(--text)}
+  html[data-theme="dark"] .verdict.is-good{background:var(--green-weak);color:#3DD598}
+  html[data-theme="dark"] .verdict.is-warn{background:var(--amber-weak);color:#F5C97B}
+  html[data-theme="dark"] .verdict.is-bad{background:var(--red-weak);color:#FF8A8A}
+  html[data-theme="dark"] .gauge-bubble{background:#EDF2F7;color:#141C26}
+  html[data-theme="dark"] .paybox{background:var(--blue-weak)}
+  html[data-theme="dark"] .paybox .plabel{color:#8FBEFF}
+  html[data-theme="dark"] .paybox .pnote{color:var(--sub)}
+  html[data-theme="dark"] .st-no,html[data-theme="dark"] .pill.st-no,html[data-theme="dark"] .pill.st-cond,html[data-theme="dark"] .xtag{background:var(--surface2);color:var(--sub)}
+  html[data-theme="dark"] .st-cond .bstat,html[data-theme="dark"] .pill.st-cond{color:var(--sub2)}
+  html[data-theme="dark"] .st-likely .bstat,html[data-theme="dark"] .pill.st-likely,html[data-theme="dark"] .xtag.on{color:#3DD598}
+  html[data-theme="dark"] .st-border .bstat,html[data-theme="dark"] .pill.st-border{color:#F5C97B}
+  html[data-theme="dark"] .ref-table th,html[data-theme="dark"] .ref-table thead th:first-child{background:var(--surface2);color:var(--sub)}
+  html[data-theme="dark"] input[type="range"]::-webkit-slider-runnable-track,html[data-theme="dark"] #income-range::-webkit-slider-runnable-track{background:#26303D}
+  html[data-theme="dark"] input[type="range"]::-moz-range-track,html[data-theme="dark"] #income-range::-moz-range-track{background:#26303D}
+  html[data-theme="dark"] .name-row input,html[data-theme="dark"] .day-row input,html[data-theme="dark"] .picker-grid select{background:var(--surface2);color:var(--text)}
+  html[data-theme="dark"] .name-row input:focus,html[data-theme="dark"] .day-row input:focus,html[data-theme="dark"] .picker-grid select:focus{background:var(--surface)}
+  html[data-theme="dark"] .split-track,html[data-theme="dark"] .day-bar .track,html[data-theme="dark"] .q-progress,html[data-theme="dark"] .axis-track,html[data-theme="dark"] .stat-track{background:#26303D}
+  html[data-theme="dark"] .axis-fill.alt{background:#3D4E63}
+  html[data-theme="dark"] .delta.down{background:var(--red-weak)}
+  html[data-theme="dark"] .mini:hover{background:var(--blue-weak)}
+  html[data-theme="dark"] .mini-label{color:#8FBEFF}
+  html[data-theme="dark"] .z50{background:#2E4A73}
+  html[data-theme="dark"] .z100{background:#26303D}
+  html[data-theme="dark"] .z150{background:#1E2836}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8598076157791407" crossorigin="anonymous"></script>
 </head>
@@ -829,10 +855,10 @@
             '<p class="pnote">선정기준액 ' + comma(basic.limit) + '원 − 소득인정액 ' + comma(r.income) + '원. 실제 지급액은 재산·부양의무자 등 심사 결과에 따라 달라집니다.</p>' +
           '</div>';
       } else if (basic.status === 'no') {
-        pw.innerHTML = '<div class="paybox" style="background:#F7F8FA">' +
-            '<p class="plabel" style="color:#6B7684">생계급여 선정기준까지</p>' +
-            '<p class="pvalue num" style="color:#8B95A1">' + manWon(basic.diff * -1) + ' 초과</p>' +
-            '<p class="pnote" style="color:#8B95A1">기준액 ' + comma(basic.limit) + '원보다 소득이 ' + comma(-basic.diff) + '원 많습니다. 소득이 줄거나 가구원이 늘면 기준이 올라갑니다.</p>' +
+        pw.innerHTML = '<div class="paybox" style="background:var(--surface2)">' +
+            '<p class="plabel" style="color:var(--sub)">생계급여 선정기준까지</p>' +
+            '<p class="pvalue num" style="color:var(--sub2)">' + manWon(basic.diff * -1) + ' 초과</p>' +
+            '<p class="pnote" style="color:var(--sub2)">기준액 ' + comma(basic.limit) + '원보다 소득이 ' + comma(-basic.diff) + '원 많습니다. 소득이 줄거나 가구원이 늘면 기준이 올라갑니다.</p>' +
           '</div>';
       } else {
         pw.innerHTML = '';
